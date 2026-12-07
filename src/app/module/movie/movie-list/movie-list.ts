@@ -1,6 +1,8 @@
-import { Component, OnInit } from '@angular/core'
-import { MovieListItem } from '../movie-list-item/movie-list-item'
+import { MovieVo, TrendingMoviesResponse } from '@/app/types/movie.type'
 import { environment } from '@/environments/environment'
+import { HttpClient } from '@angular/common/http'
+import { Component, inject, OnInit, signal } from '@angular/core'
+import { MovieListItem } from '../movie-list-item/movie-list-item'
 
 @Component({
   imports: [MovieListItem],
@@ -10,6 +12,31 @@ import { environment } from '@/environments/environment'
 })
 export class MovieList implements OnInit {
   ngOnInit(): void {
-    console.log(environment.TMDB_API_URL)
+    this.getTrendingMovies()
+  }
+
+  httpClient = inject(HttpClient)
+
+  movies = signal<MovieVo[]>([])
+
+  getTrendingMovies() {
+    const time_window = 'week'
+    this.httpClient
+      .get<TrendingMoviesResponse>(`${environment.TMDB_API_URL}/trending/movie/${time_window}`, {
+        headers: {
+          Authorization: `Bearer ${environment.TMDB_API_KEY}`,
+        },
+      })
+      .subscribe((data) => {
+        const movies = data.results.map((movie) => {
+          return {
+            id: movie.id,
+            title: movie.title,
+            overview: movie.overview,
+            poster_path: movie.poster_path,
+          } as MovieVo
+        })
+        this.movies.set(movies)
+      })
   }
 }
