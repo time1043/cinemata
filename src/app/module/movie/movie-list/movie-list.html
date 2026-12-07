@@ -1,3 +1,7 @@
-@for (movie of movies(); track $index) {
-  <app-movie-list-item [movie]="movie" />
+@if (isLoading()) {
+  <app-spinner />
+} @else {
+  @for (movie of movies(); track $index) {
+    <app-movie-list-item [movie]="movie" />
+  }
 }
