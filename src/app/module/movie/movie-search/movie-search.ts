@@ -1,12 +1,22 @@
-import { Component } from '@angular/core'
+import { Component, signal } from '@angular/core'
+import { form, FormField } from '@angular/forms/signals'
 import { MatButtonModule } from '@angular/material/button'
 import { MatFormFieldModule } from '@angular/material/form-field'
 import { MatInputModule } from '@angular/material/input'
 
+type MovieSearchData = {
+  title: string
+}
+
 @Component({
-  imports: [MatFormFieldModule, MatInputModule, MatButtonModule],
+  imports: [MatFormFieldModule, MatInputModule, MatButtonModule, FormField],
   selector: 'app-movie-search',
   styleUrl: './movie-search.css',
   templateUrl: './movie-search.html',
 })
-export class MovieSearch {}
+export class MovieSearch {
+  movieSearchModel = signal<MovieSearchData>({
+    title: '',
+  })
+  movieSearchForm = form(this.movieSearchModel)
+}
