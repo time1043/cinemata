@@ -1,4 +1,7 @@
-import { Component, signal } from '@angular/core'
+import { MovieVo, SearchMovieResponse } from '@/app/types/movie.type'
+import { environment } from '@/environments/environment'
+import { HttpClient } from '@angular/common/http'
+import { Component, inject, signal } from '@angular/core'
 import { form, FormField } from '@angular/forms/signals'
 import { MatButtonModule } from '@angular/material/button'
 import { MatFormFieldModule } from '@angular/material/form-field'
@@ -23,8 +26,40 @@ export class MovieSearch {
   handleSearch(event: Event) {
     event.preventDefault()
 
-    console.log('mock:', this.movieSearchForm.title().value())
+    this.searchMovies(this.movieSearchForm.title().value())
 
     this.movieSearchForm().value.set({ title: '' })
+  }
+
+  httpClient = inject(HttpClient)
+
+  movies = signal<MovieVo[]>([])
+  isLoading = signal(false)
+
+  searchMovies(query: string) {
+    this.isLoading.set(true)
+
+    this.httpClient
+      .get<SearchMovieResponse>(`${environment.TMDB_API_URL}/search/movie`, {
+        headers: {
+          Authorization: `Bearer ${environment.TMDB_API_KEY}`,
+        },
+        params: {
+          query,
+        },
+      })
+      // .pipe(delay(2000))
+      .subscribe((data) => {
+        const movies = data.results.map((movie) => {
+          return {
+            id: movie.id,
+            title: movie.title,
+            overview: movie.overview,
+            poster_path: movie.poster_path,
+          } as MovieVo
+        })
+        this.movies.set(movies)
+        this.isLoading.set(false)
+      })
   }
 }
