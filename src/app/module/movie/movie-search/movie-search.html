@@ -6,3 +6,13 @@
 
   <button type="submit" matButton="filled">Search</button>
 </form>
+
+@if (isLoading()) {
+  <app-spinner />
+} @else {
+  @for (movie of movies(); track $index) {
+    <app-movie-list-item [movie]="movie" />
+  } @empty {
+    <div>Nothing ...</div>
+  }
+}

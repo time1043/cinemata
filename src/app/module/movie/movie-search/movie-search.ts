@@ -6,13 +6,15 @@ import { form, FormField } from '@angular/forms/signals'
 import { MatButtonModule } from '@angular/material/button'
 import { MatFormFieldModule } from '@angular/material/form-field'
 import { MatInputModule } from '@angular/material/input'
+import { Spinner } from '@/app/common/spinner/spinner'
+import { MovieListItem } from '../movie-list-item/movie-list-item'
 
 type MovieSearchData = {
   title: string
 }
 
 @Component({
-  imports: [MatFormFieldModule, MatInputModule, MatButtonModule, FormField],
+  imports: [MatFormFieldModule, MatInputModule, MatButtonModule, FormField, Spinner, MovieListItem],
   selector: 'app-movie-search',
   styleUrl: './movie-search.css',
   templateUrl: './movie-search.html',
@@ -28,7 +30,7 @@ export class MovieSearch {
 
     this.searchMovies(this.movieSearchForm.title().value())
 
-    this.movieSearchForm().value.set({ title: '' })
+    // this.movieSearchForm().value.set({ title: '' })
   }
 
   httpClient = inject(HttpClient)
