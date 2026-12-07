@@ -1,5 +1,6 @@
-import { Component } from '@angular/core'
+import { Component, OnInit } from '@angular/core'
 import { MovieListItem } from '../movie-list-item/movie-list-item'
+import { environment } from '@/environments/environment'
 
 @Component({
   imports: [MovieListItem],
@@ -7,4 +8,8 @@ import { MovieListItem } from '../movie-list-item/movie-list-item'
   styleUrl: './movie-list.css',
   templateUrl: './movie-list.html',
 })
-export class MovieList {}
+export class MovieList implements OnInit {
+  ngOnInit(): void {
+    console.log(environment.TMDB_API_URL)
+  }
+}
