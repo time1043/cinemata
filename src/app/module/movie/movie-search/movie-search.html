@@ -2,6 +2,11 @@
   <mat-form-field class="example-full-width" subscriptSizing="dynamic">
     <mat-label>Movie title</mat-label>
     <input matInput placeholder="The title of movie" [formField]="movieSearchForm.title" />
+    <mat-error>
+      @if (movieSearchForm.title().invalid()) {
+        {{ movieSearchForm.title().errors()[0].message }}
+      }
+    </mat-error>
   </mat-form-field>
 
   <button type="submit" matButton="filled">Search</button>

@@ -2,7 +2,7 @@ import { MovieVo, SearchMovieResponse } from '@/app/types/movie.type'
 import { environment } from '@/environments/environment'
 import { HttpClient } from '@angular/common/http'
 import { Component, inject, signal } from '@angular/core'
-import { form, FormField } from '@angular/forms/signals'
+import { form, FormField, pattern, required } from '@angular/forms/signals'
 import { MatButtonModule } from '@angular/material/button'
 import { MatFormFieldModule } from '@angular/material/form-field'
 import { MatInputModule } from '@angular/material/input'
@@ -23,10 +23,15 @@ export class MovieSearch {
   movieSearchModel = signal<MovieSearchData>({
     title: '',
   })
-  movieSearchForm = form(this.movieSearchModel)
+  movieSearchForm = form(this.movieSearchModel, (schemaPath) => {
+    required(schemaPath.title, { message: 'title is required' })
+    // minLength(schemaPath.title, 2, { message: 'title must be at least 2 characters' })
+    pattern(schemaPath.title, /\S/, { message: 'title cannot consist entirely of spaces' })
+  })
 
   handleSearch(event: Event) {
     event.preventDefault()
+    if (this.movieSearchForm().invalid()) return
 
     this.searchMovies(this.movieSearchForm.title().value())
 
