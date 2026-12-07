@@ -1,4 +1,4 @@
-import { Component } from '@angular/core'
+import { Component, signal } from '@angular/core'
 import { MatDividerModule } from '@angular/material/divider'
 import { RouterOutlet } from '@angular/router'
 import { Navbar } from './common/navbar/navbar'
@@ -11,4 +11,6 @@ import { MovieSearch } from './module/movie/movie-search/movie-search'
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {}
+export class App {
+  currentPage = signal<Page>('movie-trending')
+}

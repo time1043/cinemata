@@ -1,10 +1,15 @@
 <mat-toolbar>
-  <span>Cinemata</span>
+  <span (click)="handleGoTo('movie-trending')">Cinemata</span>
   <span class="example-spacer"></span>
   <button matIconButton class="favorite-icon" aria-label="Example icon-button with heart icon">
     <mat-icon>favorite</mat-icon>
   </button>
-  <button matIconButton class="search-icon" aria-label="Example icon-button with share icon">
+  <button
+    matIconButton
+    class="search-icon"
+    aria-label="Example icon-button with share icon"
+    (click)="handleGoTo('movie-search')"
+  >
     <mat-icon>search</mat-icon>
   </button>
 </mat-toolbar>

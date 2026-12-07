@@ -1,10 +1,14 @@
 <nav>
-  <app-navbar />
+  <app-navbar [(page)]="currentPage" />
   <mat-divider />
 </nav>
 
 <main>
-  <!-- <app-movie-list /> -->
-  <app-movie-search />
+  @if (currentPage() === 'movie-trending') {
+    <app-movie-list />
+  } @else if (currentPage() === 'movie-search') {
+    <app-movie-search />
+  }
+
   <router-outlet />
 </main>
