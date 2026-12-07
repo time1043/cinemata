@@ -4,10 +4,7 @@
 </nav>
 
 <main>
-  @if (isMovieTrending()) {
-    <app-movie-list />
-  } @else if (isMovieSearch()) {
-    <app-movie-search />
-  }
+  <app-movie-list [style.display]="isMovieTrending() ? 'block' : 'none'" />
+  <app-movie-search [style.display]="isMovieSearch() ? 'block' : 'none'" />
   <router-outlet />
 </main>
