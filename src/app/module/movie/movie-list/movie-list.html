@@ -1,5 +1,3 @@
-<app-movie-list-item />
-<app-movie-list-item />
-<app-movie-list-item />
-<app-movie-list-item />
-<app-movie-list-item />
+@for (movie of movies(); track $index) {
+  <app-movie-list-item [movie]="movie" />
+}

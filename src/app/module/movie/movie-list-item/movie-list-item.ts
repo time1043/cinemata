@@ -1,4 +1,5 @@
-import { Component } from '@angular/core'
+import { MovieVo } from '@/app/types/movie.type'
+import { Component, input } from '@angular/core'
 import { MatButtonModule } from '@angular/material/button'
 import { MatCardModule } from '@angular/material/card'
 
@@ -8,4 +9,6 @@ import { MatCardModule } from '@angular/material/card'
   styleUrl: './movie-list-item.css',
   templateUrl: './movie-list-item.html',
 })
-export class MovieListItem {}
+export class MovieListItem {
+  movie = input.required<MovieVo>()
+}
