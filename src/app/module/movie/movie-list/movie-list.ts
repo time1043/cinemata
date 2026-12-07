@@ -21,7 +21,27 @@ export class MovieList implements OnInit {
   movies = signal<MovieVo[]>([])
   isLoading = signal(false)
 
+  private readonly CACHE_TTL = 5 * 60 * 1000
+
+  private trendingMoviesCache: {
+    data: MovieVo[]
+    timestamp: number
+  } | null = null
+
   getTrendingMovies() {
+    // Cache hit ...
+    if (
+      this.trendingMoviesCache &&
+      Date.now() - this.trendingMoviesCache.timestamp < this.CACHE_TTL
+    ) {
+      console.log('Cache hit ...')
+      this.movies.set(this.trendingMoviesCache.data)
+      return
+    }
+
+    // Cache miss, request ...
+    console.log('Cache miss, request ...')
+
     this.isLoading.set(true)
 
     const time_window = 'week'
@@ -31,18 +51,30 @@ export class MovieList implements OnInit {
           Authorization: `Bearer ${environment.TMDB_API_KEY}`,
         },
       })
-      // .pipe(delay(2000))
-      .subscribe((data) => {
-        const movies = data.results.map((movie) => {
-          return {
-            id: movie.id,
-            title: movie.title,
-            overview: movie.overview,
-            poster_path: movie.poster_path,
-          } as MovieVo
-        })
-        this.movies.set(movies)
-        this.isLoading.set(false)
+      .subscribe({
+        next: (data) => {
+          const movies = data.results.map((movie) => {
+            return {
+              id: movie.id,
+              title: movie.title,
+              overview: movie.overview,
+              poster_path: movie.poster_path,
+            } as MovieVo
+          })
+
+          // Cache update
+          this.trendingMoviesCache = {
+            data: movies,
+            timestamp: Date.now(),
+          }
+
+          this.movies.set(movies)
+          this.isLoading.set(false)
+        },
+        error: (error) => {
+          console.error(error)
+          this.isLoading.set(false)
+        },
       })
   }
 }
