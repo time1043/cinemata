@@ -4,6 +4,7 @@
 </nav>
 
 <main>
-  <app-movie-list />
+  <app-movie-list [style.display]="isMovieTrending() ? 'block' : 'none'" />
+  <app-movie-search [style.display]="isMovieSearch() ? 'block' : 'none'" />
   <router-outlet />
 </main>
