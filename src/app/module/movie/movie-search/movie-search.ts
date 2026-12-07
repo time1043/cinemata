@@ -19,4 +19,12 @@ export class MovieSearch {
     title: '',
   })
   movieSearchForm = form(this.movieSearchModel)
+
+  handleSearch(event: Event) {
+    event.preventDefault()
+
+    console.log('mock:', this.movieSearchForm.title().value())
+
+    this.movieSearchForm().value.set({ title: '' })
+  }
 }

@@ -1,4 +1,4 @@
-<form class="example-form">
+<form class="example-form" (submit)="handleSearch($event)">
   <mat-form-field class="example-full-width" subscriptSizing="dynamic">
     <mat-label>Movie title</mat-label>
     <input matInput placeholder="The title of movie" [formField]="movieSearchForm.title" />
