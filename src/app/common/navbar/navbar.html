@@ -1,11 +1,11 @@
 <mat-toolbar>
-  <span routerLink="/movie/trending">Cinemata</span>
+  <span (click)="router.navigate(['/movie/trending'])">Cinemata</span>
   <span class="example-spacer"></span>
   <button
     matIconButton
     class="favorite-icon"
     aria-label="Example icon-button with heart icon"
-    routerLink="/movie/favorite"
+    (click)="router.navigate(['/movie/favorite'])"
   >
     <mat-icon>favorite</mat-icon>
   </button>
@@ -13,7 +13,7 @@
     matIconButton
     class="search-icon"
     aria-label="Example icon-button with share icon"
-    routerLink="/movie/search"
+    (click)="router.navigate(['/movie/search'])"
   >
     <mat-icon>search</mat-icon>
   </button>
