@@ -1,7 +1,8 @@
 import { MovieVo } from '@/app/types/movie.type'
-import { Component, input } from '@angular/core'
+import { Component, computed, inject, input } from '@angular/core'
 import { MatButtonModule } from '@angular/material/button'
 import { MatCardModule } from '@angular/material/card'
+import { FavoriteMovieService } from '../favorite-movie/favorite-movie-service'
 
 @Component({
   imports: [MatCardModule, MatButtonModule],
@@ -11,4 +12,7 @@ import { MatCardModule } from '@angular/material/card'
 })
 export class MovieListItem {
   movie = input.required<MovieVo>()
+
+  favoriteMovieService = inject(FavoriteMovieService)
+  isFavorite = computed(() => this.favoriteMovieService.isFavoriteMovieInList(this.movie().id))
 }

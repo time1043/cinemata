@@ -35,7 +35,7 @@ export class FavoriteMovieService {
     localStorage.setItem(FAVORITE_MOVIE_KEY, JSON.stringify(filterMovies))
   }
 
-  private isFavoriteMovieInList(movieId: number) {
+  isFavoriteMovieInList(movieId: number) {
     return this.favoriteMovies().some((movie) => Number(movie.id) === Number(movieId))
   }
 }
