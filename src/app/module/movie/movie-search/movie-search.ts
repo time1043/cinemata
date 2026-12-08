@@ -1,13 +1,14 @@
 import { MovieVo, SearchMovieResponse } from '@/app/types/movie.type'
 import { environment } from '@/environments/environment'
 import { HttpClient } from '@angular/common/http'
-import { Component, inject, signal } from '@angular/core'
+import { Component, computed, inject, signal } from '@angular/core'
 import { form, FormField, pattern, required } from '@angular/forms/signals'
 import { MatButtonModule } from '@angular/material/button'
 import { MatFormFieldModule } from '@angular/material/form-field'
 import { MatInputModule } from '@angular/material/input'
 import { Spinner } from '@/app/common/spinner/spinner'
 import { MovieListItem } from '../movie-list-item/movie-list-item'
+import { FavoriteMovieService } from '../favorite-movie/favorite-movie-service'
 
 type MovieSearchData = {
   title: string
@@ -69,4 +70,14 @@ export class MovieSearch {
         this.isLoading.set(false)
       })
   }
+
+  favoriteMovieService = inject(FavoriteMovieService)
+  favIds = this.favoriteMovieService.favIds
+
+  moviesPipeFavorite = computed(() => {
+    return this.movies().map((movie) => ({
+      ...movie,
+      isFavorite: this.favIds().has(movie.id),
+    }))
+  })
 }

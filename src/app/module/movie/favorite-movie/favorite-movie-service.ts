@@ -1,11 +1,12 @@
 import { MovieVo } from '@/app/types/movie.type'
-import { Service, signal } from '@angular/core'
+import { computed, Service, signal } from '@angular/core'
 
 const FAVORITE_MOVIE_KEY = 'cinemata:favorite-movies'
 
 @Service()
 export class FavoriteMovieService {
   favoriteMovies = signal<MovieVo[]>(this.getFavoriteMovies())
+  favIds = computed(() => new Set(this.favoriteMovies().map((m) => m.id)))
 
   private getFavoriteMovies() {
     const favoriteMoviesData = localStorage.getItem(FAVORITE_MOVIE_KEY)
@@ -24,7 +25,7 @@ export class FavoriteMovieService {
     }
 
     // Or add: update signal and localstorage
-    this.favoriteMovies.update((movies) => [...movies, movie])
+    this.favoriteMovies.update((movies) => [...movies, { ...movie, isFavorite: true }])
     localStorage.setItem(FAVORITE_MOVIE_KEY, JSON.stringify(this.favoriteMovies()))
   }
 

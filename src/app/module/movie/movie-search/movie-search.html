@@ -15,7 +15,7 @@
 @if (isLoading()) {
   <app-spinner />
 } @else {
-  @for (movie of movies(); track $index) {
+  @for (movie of moviesPipeFavorite(); track $index) {
     <app-movie-list-item [movie]="movie" />
   } @empty {
     <div>Nothing ...</div>
