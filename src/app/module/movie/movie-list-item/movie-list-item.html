@@ -12,6 +12,14 @@
     <p>{{ movie().overview }}</p>
   </mat-card-content>
   <mat-card-actions>
-    <button matButton>LIKE</button>
+    @if (isFavorite()) {
+      <button matButton (click)="favoriteMovieService.removeFavoriteMovie(movie().id)">
+        DISLIKE
+      </button>
+    } @else {
+      <button matButton="filled" (click)="favoriteMovieService.addFavoriteMovie(movie())">
+        LIKE
+      </button>
+    }
   </mat-card-actions>
 </mat-card>
