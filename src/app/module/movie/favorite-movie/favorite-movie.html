@@ -1,1 +1,6 @@
-<p>favorite-movie works!</p>
+<!-- could remove, not static list -->
+@for (movie of favoriteMovies(); track movie.id) {
+  <app-movie-list-item [movie]="movie" />
+} @empty {
+  <div>Nothing ...</div>
+}

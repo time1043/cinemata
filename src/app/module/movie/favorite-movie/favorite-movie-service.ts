@@ -7,7 +7,7 @@ const FAVORITE_MOVIE_KEY = 'cinemata:favorite-movies'
 export class FavoriteMovieService {
   favoriteMovies = signal<MovieVo[]>(this.getFavoriteMovies())
 
-  getFavoriteMovies() {
+  private getFavoriteMovies() {
     const favoriteMoviesData = localStorage.getItem(FAVORITE_MOVIE_KEY)
     if (!favoriteMoviesData) {
       localStorage.setItem(FAVORITE_MOVIE_KEY, JSON.stringify([]))
