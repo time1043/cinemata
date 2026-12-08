@@ -8,6 +8,7 @@ export class PageService {
 
   isMovieTrending = computed(() => this.currentPage() === Page.MovieTrending)
   isMovieSearch = computed(() => this.currentPage() === Page.MovieSearch)
+  isFavoriteMovie = computed(() => this.currentPage() === Page.FavoriteMovie)
 
   navigateTo(value: Page) {
     this.currentPage.set(value)

@@ -1,7 +1,12 @@
 <mat-toolbar>
   <span (click)="pageService.navigateTo(Page.MovieTrending)">Cinemata</span>
   <span class="example-spacer"></span>
-  <button matIconButton class="favorite-icon" aria-label="Example icon-button with heart icon">
+  <button
+    matIconButton
+    class="favorite-icon"
+    aria-label="Example icon-button with heart icon"
+    (click)="pageService.navigateTo(Page.FavoriteMovie)"
+  >
     <mat-icon>favorite</mat-icon>
   </button>
   <button
