@@ -1,8 +1,9 @@
 import { MovieVo, SearchMovieResponse } from '@/types/movie.type'
 import { environment } from '@/environments/environment'
 import { HttpClient } from '@angular/common/http'
-import { Component, inject, signal } from '@angular/core'
+import { Component, inject, OnInit, signal } from '@angular/core'
 import { form, FormField, pattern, required } from '@angular/forms/signals'
+import { ActivatedRoute, Router } from '@angular/router'
 import { MatButtonModule } from '@angular/material/button'
 import { MatFormFieldModule } from '@angular/material/form-field'
 import { MatInputModule } from '@angular/material/input'
@@ -19,7 +20,18 @@ type MovieSearchData = {
   styleUrl: './movie-search.css',
   templateUrl: './movie-search.html',
 })
-export class MovieSearch {
+export class MovieSearch implements OnInit {
+  ngOnInit() {
+    const title = this.route.snapshot.queryParamMap.get('title') ?? ''
+    if (title) {
+      this.movieSearchModel.set({ title })
+      this.searchMovies(title)
+    }
+  }
+
+  private router = inject(Router)
+  private route = inject(ActivatedRoute)
+
   movieSearchModel = signal<MovieSearchData>({
     title: '',
   })
@@ -33,9 +45,15 @@ export class MovieSearch {
     event.preventDefault()
     if (this.movieSearchForm().invalid()) return
 
-    this.searchMovies(this.movieSearchForm.title().value())
+    const title = this.movieSearchForm.title().value()
 
-    // this.movieSearchForm().value.set({ title: '' })
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { title },
+      queryParamsHandling: 'merge',
+    })
+
+    this.searchMovies(title)
   }
 
   httpClient = inject(HttpClient)
