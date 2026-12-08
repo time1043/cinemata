@@ -2,5 +2,5 @@
 @for (movie of favoriteMovies(); track movie.id) {
   <app-movie-list-item [movie]="movie" />
 } @empty {
-  <div>Nothing ...</div>
+  <div class="empty-state">No favorite movies...</div>
 }
