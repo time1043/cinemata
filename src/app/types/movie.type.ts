@@ -3,6 +3,8 @@ export type MovieVo = {
   title: string
   overview: string
   poster_path: string
+
+  isFavorite?: boolean
 }
 
 export type Movie = {
