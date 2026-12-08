@@ -29,10 +29,8 @@ export class FavoriteMovieService {
   }
 
   removeFavoriteMovie(movieId: number) {
-    const filterMovies = this.favoriteMovies().filter(
-      (movie) => Number(movie.id) === Number(movieId),
-    )
-    localStorage.setItem(FAVORITE_MOVIE_KEY, JSON.stringify(filterMovies))
+    this.favoriteMovies.update((movies) => movies.filter((m) => m.id !== movieId))
+    localStorage.setItem(FAVORITE_MOVIE_KEY, JSON.stringify(this.favoriteMovies()))
   }
 
   isFavoriteMovieInList(movieId: number) {
