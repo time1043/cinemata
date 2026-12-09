@@ -1,4 +1,4 @@
-import { MovieVo } from '@/app/types/movie.type'
+import { MovieVo } from '@/types/movie.type'
 import { Component, computed, inject, input } from '@angular/core'
 import { MatButtonModule } from '@angular/material/button'
 import { MatCardModule } from '@angular/material/card'

@@ -1,5 +1,5 @@
 import { Spinner } from '@/app/common/spinner/spinner'
-import { MovieVo, TrendingMoviesResponse } from '@/app/types/movie.type'
+import { MovieVo, TrendingMoviesResponse } from '@/types/movie.type'
 import { environment } from '@/environments/environment'
 import { HttpClient } from '@angular/common/http'
 import { Component, inject, OnInit, signal } from '@angular/core'

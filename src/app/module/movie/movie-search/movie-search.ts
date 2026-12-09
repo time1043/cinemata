@@ -1,4 +1,4 @@
-import { MovieVo, SearchMovieResponse } from '@/app/types/movie.type'
+import { MovieVo, SearchMovieResponse } from '@/types/movie.type'
 import { environment } from '@/environments/environment'
 import { HttpClient } from '@angular/common/http'
 import { Component, inject, signal } from '@angular/core'

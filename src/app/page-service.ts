@@ -1,5 +1,5 @@
+import { Page } from '@/types/page.type'
 import { computed, Service, signal } from '@angular/core'
-import { Page } from './types/page.type'
 
 @Service()
 export class PageService {

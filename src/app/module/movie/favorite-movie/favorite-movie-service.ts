@@ -1,4 +1,4 @@
-import { MovieVo } from '@/app/types/movie.type'
+import { MovieVo } from '@/types/movie.type'
 import { Service, signal } from '@angular/core'
 
 const FAVORITE_MOVIE_KEY = 'cinemata:favorite-movies'
